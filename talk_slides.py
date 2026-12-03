@@ -294,9 +294,9 @@ LH = LW * 4.65 / 6.5
 LABELLED = (9.3 + 3.25) / 6.5  # the width of the side views with labels, in that of LW
 RX, RY, RH = 86, 28, 56  # the map of the refinement in the right column
 RW = RH * 5.6 / 4.6
-TOP = (6, 18.5, 108)  # the sentence of a step, left of the photo
-#: The photo of a magnetron discharge, top right: x, y, width [mm].
-PHOTO = (117, 3, 38)
+TOP = (6, 18.5, 148)  # the sentence of a step
+#: The source of the photo, under it in the left column: x, y, width [mm].
+PHOTO_CREDIT = (8, 71, 62)
 
 #: The sentences of the side views ``step_magnetron_left_{k}.png``; the third, the ions and
 #: the sputtering, is left out for now.
@@ -368,32 +368,30 @@ HIPIMS_CAPTION = (
 )
 
 
-def spokes(photo=False) -> Slide:
-    """The slide of spoke formation: the magnetron, how a spoke forms in a slice through the
-    racetrack, what spokes look like, and the zoom into the r-z plane: the uniform grid it
-    would need, and the refined one. With ``photo``, the side views are drawn over the photo
-    of a magnetron discharge, which then is not shown on its own."""
-    tail = "_photo" if photo else ""
-    # the first side views in the left column already, with their labels on the right
-    side = [(f"step_magnetron_left_{k}{tail}.png", M_TEXT[k]) for k in (1, 2)]
+def spokes() -> Slide:
+    """The slide of spoke formation: the photo of a magnetron discharge, then with its parts
+    named, the drawing in its place, how a spoke forms in a slice through the racetrack, what
+    spokes look like, and the zoom into the r-z plane: the uniform grid it would need, and
+    the refined one."""
+    # in the left column from the start, with the labels on the right: the photo, its parts,
+    # then the drawing
+    side = [
+        ("step_magnetron_photo_1.png", None),
+        ("step_magnetron_photo_2.png", None),
+        *[(f"step_magnetron_left_{k}.png", M_TEXT[k]) for k in (1, 2)],
+    ]
     clips = FORMATION
     properties = 1  # number and direction in one step
     first_clip = len(side) + 1  # the slice comes with the first view from above
     first_property = first_clip + len(clips)
     zoom = first_property + properties
     slide = Slide(zoom + len(MAPS) - 1)
-    # a photo of a magnetron discharge, top right, on every step, with its source on it
-    if photo:
-        slide.small(1, slide.n, 6, 84, 60, r"\color{soft}Background photo: KINTEK", '<span class="soft">Background photo: KINTEK</span>', size=5)  # fmt: skip
-    else:
-        slide.image(1, slide.n, *PHOTO, "magnetron_photo.jpg")
-        x, y, w = PHOTO
-        slide.small(1, slide.n, x, y + w * 428 / 768 - 2.4, w - 0.8, r"\hfill\color{white}Photo: KINTEK", '<div style="text-align: right; color: white;">Photo: KINTEK</div>', size=4.5)  # fmt: skip
+    slide.small(1, 2, *PHOTO_CREDIT, r"\hfill\color{soft}Photo: KINTEK", '<div class="soft" style="text-align: right;">Photo: KINTEK</div>', size=5)  # fmt: skip
     for k, (name, words) in enumerate(side, 1):
         slide.image(k, k, LX, LY, round(LW * LABELLED, 2), name)
         if words:
             slide.text(k, k, *TOP, *words)
-    slide.image(first_clip, zoom - 1, LX, LY, LW, f"step_magnetron_slice{tail}.png")
+    slide.image(first_clip, zoom - 1, LX, LY, LW, "step_magnetron_slice.png")
     for step, (clip, words) in enumerate(clips, first_clip):
         slide.clip(step, step, 91, 27, 60, f"spoke_form_{clip}", loop=clip == 1)
         slide.text(step, step, *TOP, *words)
@@ -421,7 +419,7 @@ def spokes(photo=False) -> Slide:
     slide.centred(p, p, 84, 76.5, 35, *DC_CAPTION)
     slide.centred(p, p, 119, 76.5, 35, *HIPIMS_CAPTION)
     n = slide.n
-    slide.image(zoom, n, LX, LY, LW, f"step_magnetron_zoom{tail}.png")
+    slide.image(zoom, n, LX, LY, LW, "step_magnetron_zoom.png")
     for step, (name, words) in enumerate(MAPS, zoom):
         slide.text(step, step, *TOP, *words)
         slide.image(
@@ -475,8 +473,6 @@ def replace_steps(text, title, next_title, slide):
 BACKGROUND = "Background: simulating fusion plasmas"
 SPOKES = "Spoke formation in magnetrons"
 PLAN = "SPOKES3D: the plan"
-#: A test: the slide of spoke formation again, its side views over the photo, at the end.
-TEST = "Test: spokes over the photo"
 
 
 def write() -> None:
@@ -485,11 +481,8 @@ def write() -> None:
     text = path.read_text()
     text = replace_steps(text, BACKGROUND, SPOKES, background())
     text = replace_steps(text, SPOKES, PLAN, spokes())
-    if "\n## Test:" in text:  # the test slide is written anew from the slide of spokes
+    if "\n## Test:" in text:  # no test slide any more
         text = text[: text.index("\n## Test:")].rstrip("\n") + "\n"
-    copy = text[text.index(f"## {SPOKES}\n") : text.index(f"## {PLAN}")]
-    text += "\n" + copy.replace(f"## {SPOKES}\n", f"## {TEST}\n", 1).rstrip("\n") + "\n"
-    text = replace_steps(text, TEST, None, spokes(photo=True))
     path.write_text(text)
 
 
