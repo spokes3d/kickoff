@@ -346,8 +346,8 @@ MAPS = [
     (
         "uniform",
         (
-            r"\textbf{Uniform grid}: 0.1\,mm cells everywhere, 65\,536 cells.",
-            "<b>Uniform grid</b>: 0.1 mm cells everywhere, 65 536 cells.",
+            r"\textbf{Uniform grid}: 0.1\,mm cells everywhere.",
+            "<b>Uniform grid</b>: 0.1 mm cells everywhere.",
         ),
     ),
     (

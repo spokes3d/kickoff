@@ -197,7 +197,7 @@ window.addEventListener("load", function () {
 \only<8->{\place{6}{31}{66}{\includegraphics[width=66mm]{figures/step_magnetron_zoom.png}}}
 \only<8>{\place{6}{18.5}{148}{Zoom into the $r$--$z$ plane: the \textbf{plasma density} of a model DC magnetron.}}
 \only<8>{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_grid_plasma.png}}}
-\only<9>{\place{6}{18.5}{148}{\textbf{Uniform grid}: 0.1\,mm cells everywhere, 65\,536 cells.}}
+\only<9>{\place{6}{18.5}{148}{\textbf{Uniform grid}: 0.1\,mm cells everywhere.}}
 \only<9>{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_grid_uniform.png}}}
 \only<10->{\place{6}{18.5}{148}{\textbf{Mesh refinement}: small cells only where needed, one to two orders of magnitude fewer cells.}}
 \only<10->{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_grid_amr.png}}}
@@ -237,7 +237,7 @@ window.addEventListener("load", function () {
 <div class="place fragment fade-in" data-fragment-index="7" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(66 * var(--mm));"><img src="figures/step_magnetron_zoom.png" style="width: calc(66 * var(--mm));"></div>
 <div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));">Zoom into the <i>r</i>–<i>z</i> plane: the <b>plasma density</b> of a model DC magnetron.</div>
 <div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_plasma.png" style="height: calc(56 * var(--mm));"></div>
-<div class="place fragment fade-in-then-out" data-fragment-index="8" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>Uniform grid</b>: 0.1 mm cells everywhere, 65 536 cells.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="8" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>Uniform grid</b>: 0.1 mm cells everywhere.</div>
 <div class="place fragment fade-in-then-out" data-fragment-index="8" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_uniform.png" style="height: calc(56 * var(--mm));"></div>
 <div class="place fragment fade-in" data-fragment-index="9" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>Mesh refinement</b>: small cells only where needed, one to two orders of magnitude fewer cells.</div>
 <div class="place fragment fade-in" data-fragment-index="9" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_amr.png" style="height: calc(56 * var(--mm));"></div>
