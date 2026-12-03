@@ -298,7 +298,7 @@ TOP = (6, 18.5, 148)  # the sentence of a step
 #: The source of the photo, under it in the left column: x, y, width [mm].
 PHOTO_CREDIT = (8, 71, 62)
 
-#: The sentences of the side views ``step_magnetron_left_{k}.png``; the third, the ions and
+#: The sentences of the side views; the drawing with the plasma has the second; the third, the ions and
 #: the sputtering, is left out for now.
 M_TEXT = {
     1: None,  # the figure needs no sentence
@@ -378,7 +378,7 @@ def spokes() -> Slide:
     side = [
         ("step_magnetron_photo_1.png", None),
         ("step_magnetron_photo_2.png", None),
-        *[(f"step_magnetron_left_{k}.png", M_TEXT[k]) for k in (1, 2)],
+        ("step_magnetron_photo_3.png", M_TEXT[2]),  # the drawing, with the same arrows
     ]
     clips = FORMATION
     properties = 1  # number and direction in one step
