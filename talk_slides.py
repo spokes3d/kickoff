@@ -352,8 +352,8 @@ MAPS = [
     (
         "amr",
         (
-            r"\textbf{Mesh refinement}: small cells only where needed, 5\,773 cells. In HiPIMS, a 2\,cm cube would need $10^{11}$ without it.",
-            "<b>Mesh refinement</b>: small cells only where needed, 5 773 cells. In HiPIMS, a 2 cm cube would need 10<sup>11</sup> without it.",
+            r"\textbf{Mesh refinement}: small cells only where needed, one to two orders of magnitude fewer cells.",
+            "<b>Mesh refinement</b>: small cells only where needed, one to two orders of magnitude fewer cells.",
         ),
     ),
 ]

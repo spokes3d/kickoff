@@ -199,7 +199,7 @@ window.addEventListener("load", function () {
 \only<7>{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_grid_plasma.png}}}
 \only<8>{\place{6}{18.5}{108}{\textbf{Uniform grid}: 0.1\,mm cells everywhere, 65\,536 cells.}}
 \only<8>{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_grid_uniform.png}}}
-\only<9->{\place{6}{18.5}{108}{\textbf{Mesh refinement}: small cells only where needed, 5\,773 cells. In HiPIMS, a 2\,cm cube would need $10^{11}$ without it.}}
+\only<9->{\place{6}{18.5}{108}{\textbf{Mesh refinement}: small cells only where needed, one to two orders of magnitude fewer cells.}}
 \only<9->{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_grid_amr.png}}}
 \only<7->{\begin{tikzpicture}[remember picture, overlay]
   \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=67.53mm, yshift=-33.94mm]current page.north west) -- ([xshift=93.77mm, yshift=-28.51mm]current page.north west);
@@ -239,7 +239,7 @@ window.addEventListener("load", function () {
 <div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_plasma.png" style="height: calc(56 * var(--mm));"></div>
 <div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));"><b>Uniform grid</b>: 0.1 mm cells everywhere, 65 536 cells.</div>
 <div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_uniform.png" style="height: calc(56 * var(--mm));"></div>
-<div class="place fragment fade-in" data-fragment-index="8" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));"><b>Mesh refinement</b>: small cells only where needed, 5 773 cells. In HiPIMS, a 2 cm cube would need 10<sup>11</sup> without it.</div>
+<div class="place fragment fade-in" data-fragment-index="8" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));"><b>Mesh refinement</b>: small cells only where needed, one to two orders of magnitude fewer cells.</div>
 <div class="place fragment fade-in" data-fragment-index="8" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_amr.png" style="height: calc(56 * var(--mm));"></div>
 <div class="place fragment fade-in" data-fragment-index="6" style="left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm));"><svg style="position: absolute; left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm)); overflow: visible;" viewBox="0 0 160 90"><line x1="67.53" y1="33.94" x2="93.77" y2="28.51" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/><line x1="67.53" y1="59.94" x2="93.77" y2="75.17" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/></svg></div>
 ```
