@@ -17,7 +17,7 @@
   \vspace*{3.2mm}{\color{mag}\rule{7mm}{0.9mm}}\par\vspace*{0.6mm}%
   {\serif\fontsize{17}{20}\selectfont\insertframetitle}}
 \setbeamertemplate{footline}{%
-  \hfill{\color{soft}\fontsize{7}{8}\selectfont\insertframenumber/\inserttotalframenumber}%
+  \hfill{\color{soft}\fontsize{7}{8}\selectfont\the\numexpr\value{framenumber}-1\relax}% the title slide is not counted
   \hspace*{5mm}\vspace*{3mm}}
 \newcommand{\place}[4]{%
   \begin{tikzpicture}[remember picture, overlay]
