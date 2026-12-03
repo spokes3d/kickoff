@@ -1,12 +1,11 @@
-"""The stepped slides of the kickoff talk, in LaTeX (the PDF) and HTML (the browser), for its full
-version (``index.qmd``) and its short one (``short.qmd``).
+"""The stepped slides of the kickoff talk (``index.qmd``), in LaTeX (the PDF) and HTML (the
+browser).
 
-``write_full()`` writes the steps of the background slide and the slide of spoke formation into
-``index.qmd``; ``write_short()`` writes ``short.qmd``: ``index.qmd`` with those two slides in
-fewer steps. Each slide is a list of items, ``(first, last, x, y,
-width, latex, html)``: shown from step ``first`` to ``last``, at ``x, y`` mm from the top left
-of the 160 x 90 mm slide (``\\place`` in ``talk-beamer.tex``, ``.place`` and ``--mm`` in
-``talk.css``). The figures and their JSON (positions for the zoom lines) are in ``figures/``.
+``write()`` writes the steps of the background slide and the slide of spoke formation into
+``index.qmd``. Each slide is a list of items, ``(first, last, x, y, width, latex, html)``: shown
+from step ``first`` to ``last``, at ``x, y`` mm from the top left of the 160 x 90 mm slide
+(``\\place`` in ``talk-beamer.tex``, ``.place`` and ``--mm`` in ``talk.css``). The figures and
+their JSON (positions for the zoom lines) are in ``figures/``.
 """
 
 import json
@@ -193,31 +192,19 @@ B_TEXT = {
         r"\textbf{\color{mag}Step 2:} neutralize the ions and inject them into the tokamak.",
         '<b class="mag">Step 2:</b> neutralize the ions and inject them into the tokamak.',
     ),
-    "onix": (
-        r"\textbf{\color{mag}ONIX: 3D particle-in-cell} at one aperture, where the ions leave the plasma; IBSimu follows them through the grids.",
-        '<b class="mag">ONIX: 3D particle-in-cell</b> at one aperture, where the ions leave the plasma; IBSimu follows them through the grids.',
-    ),
     "extraction": (
         r"\textbf{\color{mag}H$^-$ extraction.} H$^-$ ions form on the caesium-covered plasma grid; the extraction voltage pulls them out of the plasma, through the meniscus, into a beamlet.",
         '<b class="mag">H<sup>−</sup> extraction.</b> H<sup>−</sup> ions form on the caesium-covered plasma grid; the extraction voltage pulls them out of the plasma, through the meniscus, into a beamlet.',
-    ),
-    "electrons": (
-        r"\textbf{\color{mag}Co-extracted electrons.} Electrons, negative too, are pulled out with the ions. Magnets in the extraction grid bend them onto it; their heat load limits the beam.",
-        '<b class="mag">Co-extracted electrons.</b> Electrons, negative too, are pulled out with the ions. Magnets in the extraction grid bend them onto it; their heat load limits the beam.',
     ),
     "beamlet": (
         r"\textbf{\color{mag}One beamlet.} The H$^-$ density from ONIX and IBSimu: extracted through the plasma grid (PG), then accelerated.",
         '<b class="mag">One beamlet.</b> The H<sup>−</sup> density from ONIX and IBSimu: extracted through the plasma grid (PG), then accelerated.',
     ),
     "struphy": (
-        r"\textbf{\color{mag}Postdoc: Struphy}: structure-preserving finite elements (FEEC) and particle-in-cell (dots), for hybrid MHD--kinetic models on mapped geometries.",
-        '<b class="mag">Postdoc: Struphy</b>: structure-preserving finite elements (FEEC) and particle-in-cell (dots), for hybrid MHD–kinetic models on mapped geometries.',
+        r"\textbf{\color{mag}Postdoc:} worked on various codes for kinetic, fluid and hybrid plasma simulations.",
+        '<b class="mag">Postdoc:</b> worked on various codes for kinetic, fluid and hybrid plasma simulations.',
     ),
-    # the short version
-    "neutral_onix": (
-        r"\textbf{\color{mag}Step 2:} neutralize the ions and inject them into the tokamak.",
-        '<b class="mag">Step 2:</b> neutralize the ions and inject them into the tokamak.',
-    ),
+    # the co-extracted electrons, left out for now
     "extraction_electrons": (
         r"\textbf{\color{mag}H$^-$ extraction.} H$^-$ ions form on the caesium-covered plasma grid and are pulled out into a beamlet. Electrons come out too: magnets in the extraction grid bend them onto it.",
         '<b class="mag">H<sup>−</sup> extraction.</b> H<sup>−</sup> ions form on the caesium-covered plasma grid and are pulled out into a beamlet. Electrons come out too: magnets in the extraction grid bend them onto it.',
@@ -225,32 +212,19 @@ B_TEXT = {
 }
 
 
-def background(short=False) -> Slide:
+def background() -> Slide:
     """The background slide: the beamline built up, the zoom into one aperture (ONIX), and the
     zoom into the tokamak (Struphy)."""
-    if short:
-        plan = [
-            ("heat", "nbi_step_1.png"),
-            ("ions", "nbi_step_2.png"),
-            ("neutral_onix", "nbi_step_4.png"),
-            ("extraction", "extraction_1.png"),
-            # the co-extracted electrons, left out for now:
-            # ("extraction_electrons", "extraction_2.png"),
-            ("beamlet", "onix_density.png"),
-            ("struphy", None),
-        ]
-    else:
-        plan = [
-            ("heat", "nbi_step_1.png"),
-            ("ions", "nbi_step_2.png"),
-            ("neutral", "nbi_step_3.png"),
-            ("onix", "nbi_step_4.png"),
-            ("extraction", "extraction_1.png"),
-            # the co-extracted electrons, left out for now:
-            # ("electrons", "extraction_2.png"),
-            ("beamlet", "onix_density.png"),
-            ("struphy", None),
-        ]
+    plan = [
+        ("heat", "nbi_step_1.png"),
+        ("ions", "nbi_step_2.png"),
+        ("neutral", "nbi_step_4.png"),
+        ("extraction", "extraction_1.png"),
+        # the co-extracted electrons, left out for now:
+        # ("extraction_electrons", "extraction_2.png"),
+        ("beamlet", "onix_density.png"),
+        ("struphy", None),
+    ]
     slide = Slide(len(plan))
     panels = [
         k for k, (_, name) in enumerate(plan, 1) if name and not name.startswith("nbi_")
@@ -323,74 +297,43 @@ TOP = (6, 18.5, 108)  # the sentence of a step, left of the photo
 #: The photo of a magnetron discharge, top right: x, y, width [mm].
 PHOTO = (117, 3, 38)
 
+#: The sentences of the side views ``step_magnetron_short_{k}.png``; the third, the ions and
+#: the sputtering, is left out for now.
 M_TEXT = {
     1: None,  # the figure needs no sentence
     2: (
-        r"Argon at 0.5\,Pa fills the gap; $\mathbf{E}$ points into the target.",
-        "Argon at 0.5 Pa fills the gap; <b>E</b> points into the target.",
-    ),
-    3: (
-        r"Electrons ionize the argon: e$^-$ + Ar $\rightarrow$ Ar$^+$ + 2\,e$^-$.",
-        "Electrons ionize the argon: e<sup>−</sup> + Ar → Ar<sup>+</sup> + 2 e<sup>−</sup>.",
-    ),
-    4: (
-        r"Magnets arch $\mathbf{B}$ over the target.",
-        "Magnets arch <b>B</b> over the target.",
-    ),
-    5: (
-        r"Trapped electrons drift along $\mathbf{E}\times\mathbf{B}$: a dense plasma.",
-        "Trapped electrons drift along <b>E</b>×<b>B</b>: a dense plasma.",
-    ),
-    6: (
-        r"$\mathbf{E}$ pulls the heavy ions into the target.",
-        "<b>E</b> pulls the heavy ions into the target.",
-    ),
-    7: (
-        r"They sputter metal atoms, which coat the substrate.",
-        "They sputter metal atoms, which coat the substrate.",
-    ),
-    # the short version
-    "short_1": None,
-    "short_2": (
         r"Magnets trap the electrons: they drift along $\mathbf{E}\times\mathbf{B}$ and ionize the argon.",
         "Magnets trap the electrons: they drift along <b>E</b>×<b>B</b> and ionize the argon.",
     ),
-    "short_3": (
+    3: (
         r"The ions sputter metal atoms off the target, which coat the substrate.",
         "The ions sputter metal atoms off the target, which coat the substrate.",
     ),
 }
-FORMATION = {
-    1: (
-        r"\textcolor{mag}{Slice} through the racetrack, seen from above: electrons race around the ring, at about 100\,km/s.",
-        '<span class="mag">Slice</span> through the racetrack, seen from above: electrons race around the ring, at about 100 km/s.',
+#: How a spoke forms: (clip ``spoke_form_{k}``, sentence).
+FORMATION = [
+    (
+        1,
+        (
+            r"\textcolor{mag}{Slice} through the racetrack, seen from above: electrons race around the ring, at about 100\,km/s.",
+            '<span class="mag">Slice</span> through the racetrack, seen from above: electrons race around the ring, at about 100 km/s.',
+        ),
     ),
-    2: (
-        r"\textbf{A small bump} of extra plasma.",
-        "<b>A small bump</b> of extra plasma.",
+    (
+        4,
+        (
+            r"\textbf{A spoke forms}: charges separate at a bump; $E_\theta\times B$ pushes electrons out.",
+            "<b>A spoke forms</b>: charges separate at a bump; <i>E</i><sub>θ</sub>×<i>B</i> pushes electrons out.",
+        ),
     ),
-    3: (
-        r"\textbf{Charges separate} at its edges: an azimuthal field $E_\theta$.",
-        "<b>Charges separate</b> at its edges: an azimuthal field <i>E</i><sub>θ</sub>.",
+    (
+        5,
+        (
+            r"\textbf{It moves} as an ionization wave, at about 10\,km/s.",
+            "<b>It moves</b> as an ionization wave, at about 10 km/s.",
+        ),
     ),
-    4: (
-        r"\textbf{It grows}: $E_\theta\times B$ pushes electrons out, and a \textcolor{mag}{spoke} forms.",
-        '<b>It grows</b>: <i>E</i><sub>θ</sub>×<i>B</i> pushes electrons out, and a <span class="mag">spoke</span> forms.',
-    ),
-    5: (
-        r"\textbf{It moves} as an ionization wave, at about 10\,km/s.",
-        "<b>It moves</b> as an ionization wave, at about 10 km/s.",
-    ),
-    # the short version: the bump, the charges and the growth in one step
-    "grows": (
-        r"\textbf{A spoke forms}: charges separate at a bump; $E_\theta\times B$ pushes electrons out.",
-        "<b>A spoke forms</b>: charges separate at a bump; <i>E</i><sub>θ</sub>×<i>B</i> pushes electrons out.",
-    ),
-}
-OPEN = (
-    r"\textcolor{mag}{\textbf{Open}}: what sets their number, direction and speed, and the current they carry.",
-    '<span class="mag"><b>Open</b></span>: what sets their number, direction and speed, and the current they carry.',
-)
+]
 ZOOM_TEXT = (
     r"Zoom into the $r$--$z$ plane: the \textbf{Debye length} of a model DC plasma, 0.1 to 4\,mm.",
     "Zoom into the <i>r</i>–<i>z</i> plane: the <b>Debye length</b> of a model DC plasma, 0.1 to 4 mm.",
@@ -413,33 +356,14 @@ HIPIMS_CAPTION = (
 )
 
 
-def arrow(slide, first, last, x, y):
-    slide.add(
-        first,
-        last,
-        x,
-        y,
-        5,
-        r"{\fontsize{14}{14}\selectfont\color{soft}$\rightarrow$}",
-        '<span class="soft" style="font-size: calc(14 * var(--pt));">→</span>',
-    )
-
-
-def spokes(short=False) -> Slide:
+def spokes() -> Slide:
     """The slide of spoke formation: the magnetron, how a spoke forms in a slice through the
-    racetrack, what spokes look like, and the zoom into the r-z plane with its refinement."""
-    side = (
-        [(f"step_magnetron_short_{k}.png", M_TEXT[f"short_{k}"]) for k in (1, 2, 3)]
-        if short
-        else [(f"step_magnetron_{k}.png", M_TEXT[k]) for k in range(1, 8)]
-    )
-    clips = (
-        [(1, FORMATION[1]), (4, FORMATION["grows"]), (5, FORMATION[5])]
-        if short
-        else [(k, FORMATION[k]) for k in range(1, 6)]
-    )
-    properties = 1 if short else 4
-    depths = [0, 4, 8] if short else list(range(9))
+    racetrack, what spokes look like, and the zoom into the r-z plane with every depth of its
+    refinement."""
+    side = [(f"step_magnetron_short_{k}.png", M_TEXT[k]) for k in (1, 2)]
+    clips = FORMATION
+    properties = 1  # number and direction in one step
+    depths = list(range(9))
     first_clip = len(side) + 1  # the slice comes with the first view from above
     first_property = first_clip + len(clips)
     zoom = first_property + properties
@@ -457,77 +381,28 @@ def spokes(short=False) -> Slide:
         slide.clip(step, step, 91, 27, 60, f"spoke_form_{clip}", loop=clip == 1)
         slide.text(step, step, *TOP, *words)
     p = first_property
-    if short:  # number and direction in one step
-        slide.text(
+    slide.text(
+        p,
+        p,
+        *TOP,
+        r"\textbf{Number and direction}: one to a few spokes, against or along $\mathbf{E}\times\mathbf{B}$.",
+        "<b>Number and direction</b>: one to a few spokes, against or along <b>E</b>×<b>B</b>.",
+    )
+    for k in range(4):
+        slide.clip(p, p, 84 + 18 * k, 28, 16, f"spoke_mode_{k + 1}")
+        slide.centred(
             p,
             p,
-            *TOP,
-            r"\textbf{Number and direction}: one to a few spokes, against or along $\mathbf{E}\times\mathbf{B}$.",
-            "<b>Number and direction</b>: one to a few spokes, against or along <b>E</b>×<b>B</b>.",
+            84 + 18 * k,
+            44.2,
+            16,
+            rf"\fontsize{{7}}{{8}}\selectfont $m = {k + 1}$",
+            f'<span style="font-size: calc(6.8 * var(--pt));"><i>m</i> = {k + 1}</span>',
         )
-        for k in range(4):
-            slide.clip(p, p, 84 + 18 * k, 28, 16, f"spoke_mode_{k + 1}")
-            slide.centred(
-                p,
-                p,
-                84 + 18 * k,
-                44.2,
-                16,
-                rf"\fontsize{{7}}{{8}}\selectfont $m = {k + 1}$",
-                f'<span style="font-size: calc(6.8 * var(--pt));"><i>m</i> = {k + 1}</span>',
-            )
-        slide.clip(p, p, 88, 49, 27, "spoke_dc")
-        slide.clip(p, p, 123, 49, 27, "spoke_hipims")
-        slide.centred(p, p, 84, 76.5, 35, *DC_CAPTION)
-        slide.centred(p, p, 119, 76.5, 35, *HIPIMS_CAPTION)
-    else:
-        p1, p2, p3, p4 = range(p, p + 4)
-        slide.text(
-            p1,
-            p1,
-            *TOP,
-            r"\textbf{Number}: one to a few spokes, the mode number $m$.",
-            "<b>Number</b>: one to a few spokes, the mode number <i>m</i>.",
-        )
-        for k in range(4):
-            slide.clip(
-                p1, p1, 88 + 32 * (k % 2), 26 + 31 * (k // 2), 26, f"spoke_mode_{k + 1}"
-            )
-            slide.centred(
-                p1,
-                p1,
-                88 + 32 * (k % 2),
-                52.3 + 31 * (k // 2),
-                26,
-                rf"$m = {k + 1}$",
-                f"<i>m</i> = {k + 1}",
-            )
-        slide.text(
-            p2,
-            p2,
-            *TOP,
-            r"\textbf{Direction and speed}: 1 to 10\,km/s, not always the same way.",
-            "<b>Direction and speed</b>: 1 to 10 km/s, not always the same way.",
-        )
-        slide.clip(p2, p2, 84, 31, 34, "spoke_dc")
-        slide.clip(p2, p2, 122, 31, 34, "spoke_hipims")
-        slide.centred(p2, p2, 84, 68, 34, *DC_CAPTION)
-        slide.centred(p2, p2, 122, 68, 34, *HIPIMS_CAPTION)
-        slide.text(
-            p3,
-            p4,
-            *TOP,
-            r"\textbf{They change}: spokes merge and split, with current, pressure and target.",
-            "<b>They change</b>: spokes merge and split, with current, pressure and target.",
-        )
-        slide.clip(p3, p4, 84, 33, 21, "spoke_mode_4")
-        arrow(slide, p3, p4, 106, 40)
-        slide.clip(p3, p4, 110, 33, 21, "spoke_mode_3")
-        arrow(slide, p3, p4, 132, 40)
-        slide.clip(p3, p4, 136, 33, 21, "spoke_mode_2")
-        for x, m in ((84, 4), (110, 3), (136, 2)):
-            slide.centred(p3, p4, x, 55, 21, rf"$m = {m}$", f"<i>m</i> = {m}")
-        slide.text(p4, p4, 84, 64, 72, *OPEN)
+    slide.clip(p, p, 88, 49, 27, "spoke_dc")
+    slide.clip(p, p, 123, 49, 27, "spoke_hipims")
+    slide.centred(p, p, 84, 76.5, 35, *DC_CAPTION)
+    slide.centred(p, p, 119, 76.5, 35, *HIPIMS_CAPTION)
     n = slide.n
     slide.image(zoom, n, LX, LY, LW, "step_magnetron_zoom.png")
     slide.text(zoom, zoom, *TOP, *ZOOM_TEXT)
@@ -582,16 +457,12 @@ def replace_steps(text, title, next_title, slide):
     return text[:a] + "\n".join(lines) + text[b:]
 
 
-SHORT_COMMENT = """# The short version of index.qmd: the same slides in fewer steps, about three minutes.
-# Written by talk_slides.py from index.qmd: edit those, not this file.
-# quarto render short.qmd --to plasma-beamer   (short.pdf)
-# quarto render short.qmd --to plasma-revealjs (short.html)"""
 BACKGROUND = "Background: simulating fusion plasmas"
 SPOKES = "Spoke formation in magnetrons"
 PLAN = "SPOKES3D: the plan"
 
 
-def write_full() -> None:
+def write() -> None:
     """The stepped slides of ``index.qmd``."""
     path = HERE / "index.qmd"
     text = path.read_text()
@@ -600,17 +471,5 @@ def write_full() -> None:
     path.write_text(text)
 
 
-def write_short() -> None:
-    """``short.qmd``: ``index.qmd`` with the stepped slides in fewer steps."""
-    text = (HERE / "index.qmd").read_text()
-    text = replace_steps(text, BACKGROUND, SPOKES, background(short=True))
-    text = replace_steps(text, SPOKES, PLAN, spokes(short=True))
-    head, rest = text.split("\n---\n", 1)  # the YAML header: its comment replaced
-    head = "\n".join(line for line in head.split("\n") if not line.startswith("#"))
-    text = head + "\n" + SHORT_COMMENT + "\n---\n" + rest
-    (HERE / "short.qmd").write_text(text)
-
-
 if __name__ == "__main__":
-    write_full()
-    write_short()
+    write()
