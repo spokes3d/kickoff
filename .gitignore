@@ -1,0 +1,6 @@
+/.quarto/
+**/*.quarto_ipynb
+.ruff_cache/
+__pycache__/
+/index.pdf
+/short.pdf

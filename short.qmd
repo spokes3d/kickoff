@@ -1,0 +1,286 @@
+---
+pagetitle: "SPOKES3D: plasma spokes in 3D"
+format:
+  plasma-revealjs:
+    css: talk.css
+    slide-number: false
+    hash-type: number
+    fragment-in-url: true
+  plasma-beamer:
+    include-in-header: talk-beamer.tex
+# The short version of index.qmd: the same slides in fewer steps, about three minutes.
+# Written by talk_slides.py from index.qmd: edit those, not this file.
+# quarto render short.qmd --to plasma-beamer   (short.pdf)
+# quarto render short.qmd --to plasma-revealjs (short.html)
+---
+
+## {.plain}
+
+```{=latex}
+\place{88}{6}{66}{\hfill\includegraphics[height=5mm]{figures/logo_lpgp.png}\hspace{3mm}%
+  \includegraphics[height=6mm]{figures/logo_cnrs.png}\hspace{3mm}%
+  \includegraphics[height=5mm]{figures/logo_ups.png}}
+\place{12}{18}{20}{\color{mag}\rule{10mm}{1.2mm}}
+\place{12}{21}{95}{\serif\fontsize{40}{44}\selectfont SPOKES\textcolor{mag}{3D}}
+\place{12}{37}{92}{\serif\itshape\fontsize{13}{16}\selectfont \textcolor{mag}{S}imulations
+  of \textcolor{mag}{P}lasma sp\textcolor{mag}{OKE}s and in\textcolor{mag}{S}tabilities in
+  \textcolor{mag}{3D}}
+\place{12}{52}{92}{{\fontsize{11}{14}\selectfont\textbf{Max Lindqvist}}\par
+  {\color{soft}max.lindqvist@universite-paris-saclay.fr}\par
+  LPGP, CNRS / Universit\'e Paris-Saclay\par
+  {\color{soft}STAR-Phy Kickoff meeting, 4 December 2026}}
+\place{110}{17}{44}{\includegraphics[width=44mm]{figures/poster_hero.png}}
+\place{12}{75}{34}{\includegraphics[width=34mm]{figures/eu_cofunded.png}}
+\place{50}{74.5}{104}{\color{soft}\fontsize{5.5}{6.6}\selectfont
+  The UPSaclay STAR\,$\varphi$ programme has received funding from the European Union's
+  COFUND action, a part of the Marie Sk\l odowska-Curie Actions Program within the European
+  Commission MSCA framework. UPSaclay STAR\,$\varphi$ Grant Agreement ID: 101216532.
+  Co-funded by the European Union. Views and opinions expressed are however those of the
+  author(s) only and do not necessarily reflect those of the European Union or European
+  Research Executive Agency. Neither the European Union nor the REA can be held responsible
+  for them.}
+```
+
+```{=html}
+<div class="place" style="left: calc(88 * var(--mm)); top: calc(6 * var(--mm)); width: calc(66 * var(--mm)); display: flex; justify-content: flex-end; align-items: center; gap: calc(3 * var(--mm));">
+  <img src="figures/logo_lpgp.png" style="height: calc(5 * var(--mm));">
+  <img src="figures/logo_cnrs.png" style="height: calc(6 * var(--mm));">
+  <img src="figures/logo_ups.png" style="height: calc(5 * var(--mm));">
+</div>
+<div class="place" style="left: calc(12 * var(--mm)); top: calc(18 * var(--mm)); width: calc(10 * var(--mm)); height: calc(1.2 * var(--mm)); background: var(--mag);"></div>
+<div class="place serif" style="left: calc(12 * var(--mm)); top: calc(21 * var(--mm)); width: calc(95 * var(--mm)); font-size: calc(40 * var(--pt)); line-height: 1.1;">SPOKES<span class="mag">3D</span></div>
+<div class="place serif" style="left: calc(12 * var(--mm)); top: calc(37 * var(--mm)); width: calc(92 * var(--mm)); font-size: calc(13 * var(--pt)); font-style: italic; line-height: 1.23;"><span class="mag">S</span>imulations of <span class="mag">P</span>lasma sp<span class="mag">OKE</span>s and in<span class="mag">S</span>tabilities in <span class="mag">3D</span></div>
+<div class="place" style="left: calc(12 * var(--mm)); top: calc(52 * var(--mm)); width: calc(92 * var(--mm));">
+  <span style="font-size: calc(11 * var(--pt)); font-weight: 600;">Max Lindqvist</span><br>
+  <span class="soft">max.lindqvist@universite-paris-saclay.fr</span><br>
+  LPGP, CNRS / Université Paris-Saclay<br>
+  <span class="soft">STAR-Phy Kickoff meeting, 4 December 2026</span>
+</div>
+<div class="place" style="left: calc(110 * var(--mm)); top: calc(17 * var(--mm));"><video data-autoplay loop muted playsinline src="figures/hero_clip.mp4" style="width: calc(44 * var(--mm));"></video></div>
+<div class="place" style="left: calc(12 * var(--mm)); top: calc(75 * var(--mm));"><img src="figures/eu_cofunded.png" style="width: calc(34 * var(--mm));"></div>
+<div class="place soft" style="left: calc(50 * var(--mm)); top: calc(74.5 * var(--mm)); width: calc(104 * var(--mm)); font-size: calc(5.5 * var(--pt)); line-height: 1.2;">The UPSaclay STAR φ programme has received funding from the European Union's COFUND action, a part of the Marie Skłodowska-Curie Actions Program within the European Commission MSCA framework. UPSaclay STAR φ Grant Agreement ID: 101216532. Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or European Research Executive Agency. Neither the European Union nor the REA can be held responsible for them.</div>
+<script>
+// Restart the videos of a step when its click shows it, so each clip plays from its start.
+window.addEventListener("load", function () {
+  if (typeof Reveal === "undefined") return;
+  Reveal.on("fragmentshown", function (event) {
+    event.fragments.forEach(function (fragment) {
+      fragment.querySelectorAll("video").forEach(function (video) {
+        video.currentTime = 0;
+        video.play();
+      });
+    });
+  });
+});
+</script>
+```
+
+::: {.notes}
+- Hello, I am Max Lindqvist, a STAR-Phy fellow at LPGP.
+- My project is SPOKES3D: simulations of plasma spokes, and the instabilities behind them, in 3D.
+:::
+
+## Background: simulating fusion plasmas
+
+```{=latex}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[soft, line width=0.25mm] ([xshift=14mm, yshift=-18.6mm]current page.north west) -- ([xshift=146mm, yshift=-18.6mm]current page.north west);
+  \fill[ink] ([xshift=14mm, yshift=-18.6mm]current page.north west) circle (0.55mm);
+  \fill[ink] ([xshift=44mm, yshift=-18.6mm]current page.north west) circle (0.55mm);
+  \fill[ink] ([xshift=76mm, yshift=-18.6mm]current page.north west) circle (0.55mm);
+  \fill[ink] ([xshift=114mm, yshift=-18.6mm]current page.north west) circle (0.55mm);
+  \fill[mag] ([xshift=146mm, yshift=-18.6mm]current page.north west) circle (0.8mm);
+\end{tikzpicture}
+\place{-4}{19.7}{36}{\centering\fontsize{5.8}{7}\selectfont\color{soft} BSc: Lund U, Sweden}
+\place{26}{19.7}{36}{\centering\fontsize{5.8}{7}\selectfont\color{soft} MSc: Keio U, Japan}
+\place{58}{19.7}{36}{\centering\fontsize{5.8}{7}\selectfont\color{soft} PhD: IPP Garching, Germany}
+\place{96}{19.7}{36}{\centering\fontsize{5.8}{7}\selectfont\color{soft} Postdoc: IPP Garching, Germany}
+\place{128}{19.7}{36}{\centering\fontsize{5.8}{7}\selectfont\color{soft} Now: LPGP, France}
+% the steps, written by talk_slides.py
+\only<1>{\place{6}{25.5}{148}{\textbf{\color{mag}PhD: heating a fusion plasma with neutral beam injection.}}}
+\only<1>{\place{14}{36}{132}{\includegraphics[width=132mm]{figures/nbi_step_1.png}}}
+\only<2>{\place{6}{25.5}{148}{\textbf{\color{mag}Step 1:} generate and accelerate H$^-$ ions.}}
+\only<2>{\place{14}{36}{132}{\includegraphics[width=132mm]{figures/nbi_step_2.png}}}
+\only<3>{\place{6}{25.5}{148}{\textbf{\color{mag}Step 2:} neutralize the ions and inject them into the tokamak.}}
+\only<3>{\place{14}{36}{132}{\includegraphics[width=132mm]{figures/nbi_step_4.png}}}
+\only<4>{\place{6}{25.5}{148}{\textbf{\color{mag}H$^-$ extraction.} H$^-$ ions form on the caesium-covered plasma grid; the extraction voltage pulls them out of the plasma, through the meniscus, into a beamlet.}}
+\only<4>{\place{79}{33}{79}{\includegraphics[width=79mm]{figures/extraction_1.png}}}
+\only<5>{\place{6}{25.5}{148}{\textbf{\color{mag}One beamlet.} The H$^-$ density from ONIX and IBSimu: extracted through the plasma grid (PG), then accelerated.}}
+\only<5>{\place{79}{33}{79}{\includegraphics[width=79mm]{figures/onix_density.png}}}
+\only<6->{\place{6}{25.5}{148}{\textbf{\color{mag}Postdoc: Struphy}: structure-preserving finite elements (FEEC) and particle-in-cell (dots), for hybrid MHD--kinetic models on mapped geometries.}}
+\only<4->{\place{4}{45}{76}{\includegraphics[width=76mm]{figures/nbi_step_4.png}}}
+\only<6->{\place{84}{35}{48}{\includegraphics[width=48mm]{figures/struphy_tokamak_markers.png}}}
+\only<6->{\place{84}{61}{50}{\includegraphics[width=50mm]{figures/struphy_stellarator_markers.png}}}
+\only<6->{\place{133}{41}{25}{\fontsize{7}{8.5}\selectfont \textbf{ASDEX Upgrade}\par{\color{soft}tokamak, EQDSK equilibrium}}}
+\only<6->{\place{135}{67}{23}{\fontsize{7}{8.5}\selectfont \textbf{W7-X}\par{\color{soft}stellarator, GVEC equilibrium}}}
+\only<4-5>{\begin{tikzpicture}[remember picture, overlay]
+  \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=25.98mm, yshift=-58.57mm]current page.north west) -- ([xshift=90.61mm, yshift=-37.74mm]current page.north west);
+  \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=25.98mm, yshift=-59.74mm]current page.north west) -- ([xshift=90.61mm, yshift=-70.30mm]current page.north west);
+\end{tikzpicture}}
+\only<6->{\begin{tikzpicture}[remember picture, overlay]
+  \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=55.95mm, yshift=-53.27mm]current page.north west) rectangle ([xshift=73.66mm, yshift=-64.06mm]current page.north west);
+  \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=73.66mm, yshift=-53.27mm]current page.north west) -- ([xshift=83.00mm, yshift=-35.00mm]current page.north west);
+  \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=73.66mm, yshift=-64.06mm]current page.north west) -- ([xshift=83.00mm, yshift=-85.00mm]current page.north west);
+\end{tikzpicture}}
+```
+
+```{=html}
+<div class="place " style="left: calc(14 * var(--mm)); top: calc(18.475 * var(--mm)); width: calc(132 * var(--mm)); height: calc(0.25 * var(--mm)); background: var(--soft);"></div>
+<div class="place " style="left: calc(13.45 * var(--mm)); top: calc(18.05 * var(--mm)); width: calc(1.1 * var(--mm)); height: calc(1.1 * var(--mm)); border-radius: 50%; background: var(--ink);"></div>
+<div class="place soft" style="left: calc(-4 * var(--mm)); top: calc(19.7 * var(--mm)); width: calc(36 * var(--mm)); text-align: center; font-size: calc(5.6 * var(--pt)); line-height: 1.2;">BSc: Lund U, Sweden</div>
+<div class="place " style="left: calc(43.45 * var(--mm)); top: calc(18.05 * var(--mm)); width: calc(1.1 * var(--mm)); height: calc(1.1 * var(--mm)); border-radius: 50%; background: var(--ink);"></div>
+<div class="place soft" style="left: calc(26 * var(--mm)); top: calc(19.7 * var(--mm)); width: calc(36 * var(--mm)); text-align: center; font-size: calc(5.6 * var(--pt)); line-height: 1.2;">MSc: Keio U, Japan</div>
+<div class="place " style="left: calc(75.45 * var(--mm)); top: calc(18.05 * var(--mm)); width: calc(1.1 * var(--mm)); height: calc(1.1 * var(--mm)); border-radius: 50%; background: var(--ink);"></div>
+<div class="place soft" style="left: calc(58 * var(--mm)); top: calc(19.7 * var(--mm)); width: calc(36 * var(--mm)); text-align: center; font-size: calc(5.6 * var(--pt)); line-height: 1.2;">PhD: IPP Garching, Germany</div>
+<div class="place " style="left: calc(113.45 * var(--mm)); top: calc(18.05 * var(--mm)); width: calc(1.1 * var(--mm)); height: calc(1.1 * var(--mm)); border-radius: 50%; background: var(--ink);"></div>
+<div class="place soft" style="left: calc(96 * var(--mm)); top: calc(19.7 * var(--mm)); width: calc(36 * var(--mm)); text-align: center; font-size: calc(5.6 * var(--pt)); line-height: 1.2;">Postdoc: IPP Garching, Germany</div>
+<div class="place " style="left: calc(145.2 * var(--mm)); top: calc(17.8 * var(--mm)); width: calc(1.6 * var(--mm)); height: calc(1.6 * var(--mm)); border-radius: 50%; background: var(--mag);"></div>
+<div class="place soft" style="left: calc(128 * var(--mm)); top: calc(19.7 * var(--mm)); width: calc(36 * var(--mm)); text-align: center; font-size: calc(5.6 * var(--pt)); line-height: 1.2;">Now: LPGP, France</div>
+<!-- the steps, written by talk_slides.py -->
+<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(25.5 * var(--mm)); width: calc(148 * var(--mm));"><b class="mag">PhD: heating a fusion plasma with neutral beam injection.</b></div>
+<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(14 * var(--mm)); top: calc(36 * var(--mm)); width: calc(132 * var(--mm));"><img src="figures/nbi_step_1.png" style="width: calc(132 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(25.5 * var(--mm)); width: calc(148 * var(--mm));"><b class="mag">Step 1:</b> generate and accelerate H<sup>−</sup> ions.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(14 * var(--mm)); top: calc(36 * var(--mm)); width: calc(132 * var(--mm));"><img src="figures/nbi_step_2.png" style="width: calc(132 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="2" style="left: calc(6 * var(--mm)); top: calc(25.5 * var(--mm)); width: calc(148 * var(--mm));"><b class="mag">Step 2:</b> neutralize the ions and inject them into the tokamak.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="2" style="left: calc(14 * var(--mm)); top: calc(36 * var(--mm)); width: calc(132 * var(--mm));"><img src="figures/nbi_step_4.png" style="width: calc(132 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="3" style="left: calc(6 * var(--mm)); top: calc(25.5 * var(--mm)); width: calc(148 * var(--mm));"><b class="mag">H<sup>−</sup> extraction.</b> H<sup>−</sup> ions form on the caesium-covered plasma grid; the extraction voltage pulls them out of the plasma, through the meniscus, into a beamlet.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="3" style="left: calc(79 * var(--mm)); top: calc(33 * var(--mm)); width: calc(79 * var(--mm));"><img src="figures/extraction_1.png" style="width: calc(79 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="4" style="left: calc(6 * var(--mm)); top: calc(25.5 * var(--mm)); width: calc(148 * var(--mm));"><b class="mag">One beamlet.</b> The H<sup>−</sup> density from ONIX and IBSimu: extracted through the plasma grid (PG), then accelerated.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="4" style="left: calc(79 * var(--mm)); top: calc(33 * var(--mm)); width: calc(79 * var(--mm));"><img src="figures/onix_density.png" style="width: calc(79 * var(--mm));"></div>
+<div class="place fragment fade-in" data-fragment-index="5" style="left: calc(6 * var(--mm)); top: calc(25.5 * var(--mm)); width: calc(148 * var(--mm));"><b class="mag">Postdoc: Struphy</b>: structure-preserving finite elements (FEEC) and particle-in-cell (dots), for hybrid MHD–kinetic models on mapped geometries.</div>
+<div class="place fragment fade-in" data-fragment-index="3" style="left: calc(4 * var(--mm)); top: calc(45 * var(--mm)); width: calc(76 * var(--mm));"><img src="figures/nbi_step_4.png" style="width: calc(76 * var(--mm));"></div>
+<div class="place fragment fade-in" data-fragment-index="5" style="left: calc(84 * var(--mm)); top: calc(35 * var(--mm)); width: calc(48 * var(--mm));"><img src="figures/struphy_tokamak_markers.png" style="width: calc(48 * var(--mm));"></div>
+<div class="place fragment fade-in" data-fragment-index="5" style="left: calc(84 * var(--mm)); top: calc(61 * var(--mm)); width: calc(50 * var(--mm));"><img src="figures/struphy_stellarator_markers.png" style="width: calc(50 * var(--mm));"></div>
+<div class="place fragment fade-in" data-fragment-index="5" style="left: calc(133 * var(--mm)); top: calc(41 * var(--mm)); width: calc(25 * var(--mm));"><span style="font-size: calc(6.7 * var(--pt));"><b>ASDEX Upgrade</b><br><span class="soft">tokamak, EQDSK equilibrium</span></span></div>
+<div class="place fragment fade-in" data-fragment-index="5" style="left: calc(135 * var(--mm)); top: calc(67 * var(--mm)); width: calc(23 * var(--mm));"><span style="font-size: calc(6.7 * var(--pt));"><b>W7-X</b><br><span class="soft">stellarator, GVEC equilibrium</span></span></div>
+<div class="place fragment fade-in" data-fragment-index="3" style="left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm));"><div class="fragment fade-out" data-fragment-index="5"><svg style="position: absolute; left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm)); overflow: visible;" viewBox="0 0 160 90"><line x1="25.98" y1="58.57" x2="90.61" y2="37.74" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/><line x1="25.98" y1="59.74" x2="90.61" y2="70.30" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/></svg></div></div>
+<div class="place fragment fade-in" data-fragment-index="5" style="left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm));"><svg style="position: absolute; left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm)); overflow: visible;" viewBox="0 0 160 90"><rect x="55.95" y="53.27" width="17.71" height="10.79" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/><line x1="73.66" y1="53.27" x2="83.00" y2="35.00" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/><line x1="73.66" y1="64.06" x2="83.00" y2="85.00" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/></svg></div>
+```
+
+::: {.notes}
+- PhD at IPP Garching: fusion plasmas are heated with beams of fast atoms, made from negative ions.
+- I simulated, with a 3D particle-in-cell code (ONIX), where these ions are pulled out of the source plasma.
+- Postdoc: Struphy, one code for tokamaks and stellarators, with fluid, kinetic and hybrid models.
+- The thread: simulating plasmas, particle by particle.
+:::
+
+## Spoke formation in magnetrons
+
+```{=latex}
+% the steps, written by talk_slides.py
+\only<1->{\place{129}{2.5}{26}{\includegraphics[width=26mm]{figures/magnetron_photo.jpg}}}
+\only<1->{\place{129}{14.589583333333335}{25.2}{\fontsize{4.5}{5.5}\selectfont \hfill\color{white}Photo: KINTEK}}
+\only<1>{\place{5}{27}{150}{\includegraphics[width=150mm]{figures/step_magnetron_short_1.png}}}
+\only<1>{\place{6}{18.5}{148}{A metal target, the cathode at $-400$\,V, faces the substrate, in argon at 0.5\,Pa.}}
+\only<2>{\place{5}{27}{150}{\includegraphics[width=150mm]{figures/step_magnetron_short_2.png}}}
+\only<2>{\place{6}{18.5}{148}{Magnets trap the electrons: they drift along $\mathbf{E}\times\mathbf{B}$ and ionize the argon.}}
+\only<3>{\place{5}{27}{150}{\includegraphics[width=150mm]{figures/step_magnetron_short_3.png}}}
+\only<3>{\place{6}{18.5}{148}{The ions sputter metal atoms off the target, which coat the substrate.}}
+\only<4-7>{\place{6}{31}{66}{\includegraphics[width=66mm]{figures/step_magnetron_slice.png}}}
+\only<4>{\place{91}{27}{60}{\includegraphics[width=60mm]{figures/spoke_form_1.png}}}
+\only<4>{\place{6}{18.5}{148}{\textcolor{mag}{Slice} through the racetrack, seen from above: electrons race around the ring, at about 100\,km/s.}}
+\only<5>{\place{91}{27}{60}{\includegraphics[width=60mm]{figures/spoke_form_4.png}}}
+\only<5>{\place{6}{18.5}{148}{\textbf{A spoke forms}: charges separate at a bump; $E_\theta\times B$ pushes electrons out.}}
+\only<6>{\place{91}{27}{60}{\includegraphics[width=60mm]{figures/spoke_form_5.png}}}
+\only<6>{\place{6}{18.5}{148}{\textbf{It moves} as an ionization wave, at about 10\,km/s.}}
+\only<7>{\place{6}{18.5}{148}{\textbf{Number and direction}: one to a few spokes, against or along $\mathbf{E}\times\mathbf{B}$.}}
+\only<7>{\place{84}{28}{16}{\includegraphics[width=16mm]{figures/spoke_mode_1.png}}}
+\only<7>{\place{84}{44.2}{16}{\centering \fontsize{7}{8}\selectfont $m = 1$}}
+\only<7>{\place{102}{28}{16}{\includegraphics[width=16mm]{figures/spoke_mode_2.png}}}
+\only<7>{\place{102}{44.2}{16}{\centering \fontsize{7}{8}\selectfont $m = 2$}}
+\only<7>{\place{120}{28}{16}{\includegraphics[width=16mm]{figures/spoke_mode_3.png}}}
+\only<7>{\place{120}{44.2}{16}{\centering \fontsize{7}{8}\selectfont $m = 3$}}
+\only<7>{\place{138}{28}{16}{\includegraphics[width=16mm]{figures/spoke_mode_4.png}}}
+\only<7>{\place{138}{44.2}{16}{\centering \fontsize{7}{8}\selectfont $m = 4$}}
+\only<7>{\place{88}{49}{27}{\includegraphics[width=27mm]{figures/spoke_dc.png}}}
+\only<7>{\place{123}{49}{27}{\includegraphics[width=27mm]{figures/spoke_hipims.png}}}
+\only<7>{\place{84}{76.5}{35}{\centering \fontsize{7.5}{9}\selectfont\textbf{DC magnetron}, low current:\par\textcolor{mag}{against} $\mathbf{E}\times\mathbf{B}$, 1--2\,km/s}}
+\only<7>{\place{119}{76.5}{35}{\centering \fontsize{7.5}{9}\selectfont\textbf{HiPIMS}:\par\textcolor{mag}{along} $\mathbf{E}\times\mathbf{B}$, about 10\,km/s}}
+\only<8->{\place{6}{31}{66}{\includegraphics[width=66mm]{figures/step_magnetron_zoom.png}}}
+\only<8>{\place{6}{18.5}{148}{Zoom into the $r$--$z$ plane: the \textbf{Debye length} of a model DC plasma, 0.1 to 4\,mm.}}
+\only<9>{\place{6}{18.5}{148}{\textbf{Mesh refinement}: halve every cell larger than the local Debye length. \textcolor{mag}{Red}: new cuts.}}
+\only<10->{\place{6}{18.5}{148}{\textbf{Small cells only where needed}: in HiPIMS, 4\,$\mu$m cells, $10^{11}$ for a 2\,cm cube without it.}}
+\only<8>{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_refine_0.png}}}
+\only<9>{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_refine_4.png}}}
+\only<10->{\place{86}{28}{68.17}{\includegraphics[height=56mm]{figures/step_refine_8.png}}}
+\only<8->{\begin{tikzpicture}[remember picture, overlay]
+  \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=67.53mm, yshift=-33.94mm]current page.north west) -- ([xshift=95.21mm, yshift=-28.51mm]current page.north west);
+  \draw[mag, line width=0.9pt, dash pattern=on 2.5pt off 1.5pt] ([xshift=67.53mm, yshift=-59.94mm]current page.north west) -- ([xshift=95.21mm, yshift=-75.17mm]current page.north west);
+\end{tikzpicture}}
+```
+
+```{=html}
+<!-- the steps, written by talk_slides.py -->
+<div class="place" style="left: calc(129 * var(--mm)); top: calc(2.5 * var(--mm)); width: calc(26 * var(--mm));"><img src="figures/magnetron_photo.jpg" style="width: calc(26 * var(--mm));"></div>
+<div class="place" style="left: calc(129 * var(--mm)); top: calc(14.589583333333335 * var(--mm)); width: calc(25.2 * var(--mm));"><span style="font-size: calc(4.3 * var(--pt));"><div style="text-align: right; color: white;">Photo: KINTEK</div></span></div>
+<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(5 * var(--mm)); top: calc(27 * var(--mm)); width: calc(150 * var(--mm));"><img src="figures/step_magnetron_short_1.png" style="width: calc(150 * var(--mm));"></div>
+<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));">A metal target, the cathode at −400 V, faces the substrate, in argon at 0.5 Pa.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(5 * var(--mm)); top: calc(27 * var(--mm)); width: calc(150 * var(--mm));"><img src="figures/step_magnetron_short_2.png" style="width: calc(150 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));">Magnets trap the electrons: they drift along <b>E</b>×<b>B</b> and ionize the argon.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="2" style="left: calc(5 * var(--mm)); top: calc(27 * var(--mm)); width: calc(150 * var(--mm));"><img src="figures/step_magnetron_short_3.png" style="width: calc(150 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="2" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));">The ions sputter metal atoms off the target, which coat the substrate.</div>
+<div class="place fragment fade-in" data-fragment-index="3" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(66 * var(--mm));"><div class="fragment fade-out" data-fragment-index="7"><img src="figures/step_magnetron_slice.png" style="width: calc(66 * var(--mm));"></div></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="3" style="left: calc(91 * var(--mm)); top: calc(27 * var(--mm)); width: calc(60 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_form_1.mp4" style="width: calc(60 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="3" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><span class="mag">Slice</span> through the racetrack, seen from above: electrons race around the ring, at about 100 km/s.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="4" style="left: calc(91 * var(--mm)); top: calc(27 * var(--mm)); width: calc(60 * var(--mm));"><video data-autoplay muted playsinline src="figures/spoke_form_4.mp4" style="width: calc(60 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="4" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>A spoke forms</b>: charges separate at a bump; <i>E</i><sub>θ</sub>×<i>B</i> pushes electrons out.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="5" style="left: calc(91 * var(--mm)); top: calc(27 * var(--mm)); width: calc(60 * var(--mm));"><video data-autoplay muted playsinline src="figures/spoke_form_5.mp4" style="width: calc(60 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="5" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>It moves</b> as an ionization wave, at about 10 km/s.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>Number and direction</b>: one to a few spokes, against or along <b>E</b>×<b>B</b>.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(84 * var(--mm)); top: calc(28 * var(--mm)); width: calc(16 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_mode_1.mp4" style="width: calc(16 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(84 * var(--mm)); top: calc(44.2 * var(--mm)); width: calc(16 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(6.8 * var(--pt));"><i>m</i> = 1</span></div></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(102 * var(--mm)); top: calc(28 * var(--mm)); width: calc(16 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_mode_2.mp4" style="width: calc(16 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(102 * var(--mm)); top: calc(44.2 * var(--mm)); width: calc(16 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(6.8 * var(--pt));"><i>m</i> = 2</span></div></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(120 * var(--mm)); top: calc(28 * var(--mm)); width: calc(16 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_mode_3.mp4" style="width: calc(16 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(120 * var(--mm)); top: calc(44.2 * var(--mm)); width: calc(16 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(6.8 * var(--pt));"><i>m</i> = 3</span></div></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(138 * var(--mm)); top: calc(28 * var(--mm)); width: calc(16 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_mode_4.mp4" style="width: calc(16 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(138 * var(--mm)); top: calc(44.2 * var(--mm)); width: calc(16 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(6.8 * var(--pt));"><i>m</i> = 4</span></div></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(88 * var(--mm)); top: calc(49 * var(--mm)); width: calc(27 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_dc.mp4" style="width: calc(27 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(123 * var(--mm)); top: calc(49 * var(--mm)); width: calc(27 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_hipims.mp4" style="width: calc(27 * var(--mm));"></video></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(84 * var(--mm)); top: calc(76.5 * var(--mm)); width: calc(35 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(7.2 * var(--pt));"><b>DC magnetron</b>, low current:<br><span class="mag">against</span> <b>E</b>×<b>B</b>, 1–2 km/s</span></div></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(119 * var(--mm)); top: calc(76.5 * var(--mm)); width: calc(35 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(7.2 * var(--pt));"><b>HiPIMS</b>:<br><span class="mag">along</span> <b>E</b>×<b>B</b>, about 10 km/s</span></div></div>
+<div class="place fragment fade-in" data-fragment-index="7" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(66 * var(--mm));"><img src="figures/step_magnetron_zoom.png" style="width: calc(66 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));">Zoom into the <i>r</i>–<i>z</i> plane: the <b>Debye length</b> of a model DC plasma, 0.1 to 4 mm.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="8" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>Mesh refinement</b>: halve every cell larger than the local Debye length. <span class="mag">Red</span>: new cuts.</div>
+<div class="place fragment fade-in" data-fragment-index="9" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(148 * var(--mm));"><b>Small cells only where needed</b>: in HiPIMS, 4 µm cells, 10<sup>11</sup> for a 2 cm cube without it.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_refine_0.png" style="height: calc(56 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="8" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_refine_4.png" style="height: calc(56 * var(--mm));"></div>
+<div class="place fragment fade-in" data-fragment-index="9" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_refine_8.png" style="height: calc(56 * var(--mm));"></div>
+<div class="place fragment fade-in" data-fragment-index="7" style="left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm));"><svg style="position: absolute; left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm)); overflow: visible;" viewBox="0 0 160 90"><line x1="67.53" y1="33.94" x2="95.21" y2="28.51" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/><line x1="67.53" y1="59.94" x2="95.21" y2="75.17" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"/></svg></div>
+```
+
+::: {.notes}
+- A magnetron coats surfaces with thin films: magnets trap electrons over the target, they ionize the argon, and the ions sputter the target.
+- Seen from above, the plasma ring breaks up into a few bright zones, spokes, that turn around the racetrack.
+- How they form, their number, direction and speed, and the current they carry are open questions.
+- Simulating them needs cells smaller than the Debye length: adaptive mesh refinement puts small cells only where the plasma is dense.
+:::
+
+## SPOKES3D: the plan
+
+```{=latex}
+\place{10}{18.5}{146}{\fontsize{8}{9.6}\selectfont\color{soft}Host team: TMP-D\&S at LPGP, with Tiberiu Minea and Adrien Revel}
+\place{6}{28}{96}{\fontsize{10.5}{13.5}\selectfont\setlength{\parskip}{3.5mm}%
+  \noindent\makebox[6mm][l]{\textcolor{mag}{\textbf{1}}}\parbox[t]{88mm}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 3D particle-in-cell with adaptive mesh refinement on GPUs (SAPIC).}\par
+  \noindent\makebox[6mm][l]{\textcolor{mag}{\textbf{2}}}\parbox[t]{88mm}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 Simulate spokes in DC and HiPIMS magnetrons, resolving the Debye length.}\par
+  \noindent\makebox[6mm][l]{\textcolor{mag}{\textbf{3}}}\parbox[t]{88mm}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 Compare with LPGP experiments: why spokes form, how many, how fast.}\par}
+\place{6}{70}{96}{\serif\fontsize{13}{16}\selectfont Thank you. Come and see the poster.}
+\place{106}{23}{45}{\includegraphics[height=62mm]{figures/poster_thumb.png}}
+```
+
+```{=html}
+<div class="place soft" style="left: calc(10 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(146 * var(--mm)); font-size: calc(7.7 * var(--pt));">Host team: TMP-D&amp;S at LPGP, with Tiberiu Minea and Adrien Revel</div>
+<div class="place " style="left: calc(6 * var(--mm)); top: calc(28 * var(--mm)); width: calc(94 * var(--mm)); font-size: calc(10 * var(--pt));">
+  <div style="display: flex; margin-bottom: calc(3.5 * var(--mm));"><b class="mag" style="flex: 0 0 calc(6 * var(--mm));">1</b><span>3D particle-in-cell with adaptive mesh refinement on GPUs (SAPIC).</span></div>
+  <div style="display: flex; margin-bottom: calc(3.5 * var(--mm));"><b class="mag" style="flex: 0 0 calc(6 * var(--mm));">2</b><span>Simulate spokes in DC and HiPIMS magnetrons, resolving the Debye length.</span></div>
+  <div style="display: flex; margin-bottom: calc(3.5 * var(--mm));"><b class="mag" style="flex: 0 0 calc(6 * var(--mm));">3</b><span>Compare with LPGP experiments: why spokes form, how many, how fast.</span></div>
+</div>
+<div class="place serif" style="left: calc(6 * var(--mm)); top: calc(70 * var(--mm)); width: calc(96 * var(--mm)); font-size: calc(13 * var(--pt));">Thank you. Come and see the poster.</div>
+<div class="place" style="left: calc(106 * var(--mm)); top: calc(23 * var(--mm));"><img src="figures/poster_thumb.png" style="height: calc(62 * var(--mm));"></div>
+```
+
+::: {.notes}
+- Three steps: the code (3D particle-in-cell with adaptive mesh refinement on GPUs), spokes in DC and HiPIMS magnetrons, and the comparison with LPGP experiments.
+- With Tiberiu Minea and Adrien Revel at LPGP.
+- Thank you; more on the poster.
+:::

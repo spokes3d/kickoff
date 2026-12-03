@@ -1,0 +1,93 @@
+/* The look of the poster for the browser version of the kickoff talk, as talk-beamer.tex
+   gives it to the PDF. The slide is 1600 x 900 px for a 160 x 90 mm Beamer frame, so the
+   positions of the .place boxes are the millimetres of the PDF times --mm. */
+.reveal {
+  --mm: 10px;
+  --pt: 3.53px;
+  --ink: #1c1420;
+  --mag: #d7261e;
+  --soft: #6f6672;
+  font-family: "Avenir Next", "Avenir", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.reveal .slides section {
+  height: 900px;
+}
+
+.reveal .slides section h2 {
+  position: absolute;
+  left: calc(10 * var(--mm));
+  top: calc(3.2 * var(--mm));
+  margin: 0;
+  padding: calc(1.5 * var(--mm)) 0 0;
+  border: none;
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-weight: 400;
+  font-size: calc(17 * var(--pt));
+  color: var(--ink);
+}
+
+.reveal .slides section h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(7 * var(--mm));
+  height: calc(0.9 * var(--mm));
+  background: var(--mag);
+}
+
+.reveal section.plain h2 {
+  display: none;
+}
+
+.reveal .place {
+  position: absolute;
+  font-size: calc(8.1 * var(--pt)); /* the browser sets Avenir a little wider than LaTeX */
+  line-height: 1.24;
+  text-align: left;
+}
+
+.reveal .place p {
+  margin: 0 0 calc(0.9 * var(--mm));
+}
+
+.reveal .place img,
+.reveal .place video {
+  display: block;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+}
+
+.reveal .soft {
+  color: var(--soft);
+}
+
+.reveal .mag {
+  color: var(--mag);
+}
+
+.reveal .caption {
+  color: var(--soft);
+  font-size: calc(6.5 * var(--pt));
+}
+
+.reveal .serif {
+  font-family: "Iowan Old Style", Georgia, serif;
+}
+
+.reveal .station {
+  position: absolute;
+  left: calc(5.7 * var(--mm));
+  width: calc(2.6 * var(--mm));
+  height: calc(2.6 * var(--mm));
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.reveal .slide-number {
+  color: var(--soft);
+  background: none;
+}

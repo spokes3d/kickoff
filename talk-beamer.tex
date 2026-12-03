@@ -1,0 +1,31 @@
+% The look of the poster for the two slides of the kickoff talk: its fonts and colours, a
+% heading with a short red bar. The EU logo and the funding disclaimer are on the title slide.
+% \place{x}{y}{width}{text} puts text with its top left corner x, y mm from the top left.
+\usepackage{fontspec,tikz}
+\usetikzlibrary{arrows.meta}
+\setsansfont{Avenir Next}[BoldFont={Avenir Next Demi Bold}]
+\newfontfamily\serif{Iowan Old Style}
+\hypersetup{pdftitle={SPOKES3D: plasma spokes in 3D}, pdfauthor={Max Lindqvist}}
+\definecolor{tint}{HTML}{F1F2F5}
+\definecolor{ink}{HTML}{1C1420}
+\definecolor{mag}{HTML}{D7261E}
+\definecolor{soft}{HTML}{6F6672}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=mag}
+\setbeamertemplate{frametitle}{%
+  \vspace*{3.2mm}{\color{mag}\rule{7mm}{0.9mm}}\par\vspace*{0.6mm}%
+  {\serif\fontsize{17}{20}\selectfont\insertframetitle}}
+\setbeamertemplate{footline}{%
+  \hfill{\color{soft}\fontsize{7}{8}\selectfont\insertframenumber/\inserttotalframenumber}%
+  \hspace*{5mm}\vspace*{3mm}}
+\newcommand{\place}[4]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, inner sep=0pt, text width=#3mm, align=left, text=ink,
+      font=\fontsize{8.5}{10.5}\selectfont]
+      at ([xshift=#1mm, yshift=-#2mm]current page.north west) {#4\par};
+  \end{tikzpicture}}
+\newcommand{\station}[2]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[#2] ([xshift=7mm, yshift=-#1mm]current page.north west) circle (1.3mm);
+  \end{tikzpicture}}
