@@ -281,3 +281,15 @@ window.addEventListener("load", function () {
 - With Tiberiu Minea and Adrien Revel at LPGP.
 - Thank you; more on the poster.
 :::
+
+## Test: photo and drawing
+
+```{=latex}
+\place{17}{17}{126}{\includegraphics[width=126mm]{figures/magnetron_overlay.png}}
+\place{17}{83.5}{124.5}{\hfill\fontsize{5}{6}\selectfont\color{white}Photo: KINTEK}
+```
+
+```{=html}
+<div class="place" style="left: calc(17 * var(--mm)); top: calc(17 * var(--mm));"><img src="figures/magnetron_overlay.png" style="width: calc(126 * var(--mm));"></div>
+<div class="place" style="left: calc(17 * var(--mm)); top: calc(83.5 * var(--mm)); width: calc(124.5 * var(--mm)); text-align: right; color: white; font-size: calc(4.8 * var(--pt));">Photo: KINTEK</div>
+```
