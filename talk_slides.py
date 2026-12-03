@@ -319,18 +319,12 @@ LX, LY, LW = 6, 31, 66  # the side view in the left column
 LH = LW * 4.65 / 6.5
 RX, RY, RH = 86, 28, 56  # the map of the refinement in the right column
 RW = RH * 5.6 / 4.6
-TOP = (6, 18.5, 148)  # the sentence of a step
-PHOTO = (
-    129,
-    2.5,
-    26,
-)  # the photo of a magnetron discharge, top right: x, y, width [mm]
+TOP = (6, 18.5, 108)  # the sentence of a step, left of the photo
+#: The photo of a magnetron discharge, top right: x, y, width [mm].
+PHOTO = (117, 3, 38)
 
 M_TEXT = {
-    1: (
-        r"A metal target, the cathode at $-400$\,V, faces the substrate.",
-        "A metal target, the cathode at −400 V, faces the substrate.",
-    ),
+    1: None,  # the figure needs no sentence
     2: (
         r"Argon at 0.5\,Pa fills the gap; $\mathbf{E}$ points into the target.",
         "Argon at 0.5 Pa fills the gap; <b>E</b> points into the target.",
@@ -356,10 +350,7 @@ M_TEXT = {
         "They sputter metal atoms, which coat the substrate.",
     ),
     # the short version
-    "short_1": (
-        r"A metal target, the cathode at $-400$\,V, faces the substrate, in argon at 0.5\,Pa.",
-        "A metal target, the cathode at −400 V, faces the substrate, in argon at 0.5 Pa.",
-    ),
+    "short_1": None,
     "short_2": (
         r"Magnets trap the electrons: they drift along $\mathbf{E}\times\mathbf{B}$ and ionize the argon.",
         "Magnets trap the electrons: they drift along <b>E</b>×<b>B</b> and ionize the argon.",
@@ -459,7 +450,8 @@ def spokes(short=False) -> Slide:
     slide.small(1, slide.n, x, y + w * 428 / 768 - 2.4, w - 0.8, r"\hfill\color{white}Photo: KINTEK", '<div style="text-align: right; color: white;">Photo: KINTEK</div>', size=4.5)  # fmt: skip
     for k, (name, words) in enumerate(side, 1):
         slide.image(k, k, 5, 27, 150, name)
-        slide.text(k, k, *TOP, *words)
+        if words:
+            slide.text(k, k, *TOP, *words)
     slide.image(first_clip, zoom - 1, LX, LY, LW, "step_magnetron_slice.png")
     for step, (clip, words) in enumerate(clips, first_clip):
         slide.clip(step, step, 91, 27, 60, f"spoke_form_{clip}", loop=clip == 1)
