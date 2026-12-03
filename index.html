@@ -256,19 +256,19 @@ window.addEventListener("load", function () {
 <div class="place fragment fade-in-then-out" data-fragment-index="5" style="left: calc(84 * var(--mm)); top: calc(76.5 * var(--mm)); width: calc(35 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(7.2 * var(--pt));"><b>DC magnetron</b>, low current:<br><span class="mag">against</span> <b>E</b>×<b>B</b>, 1–2 km/s</span></div></div>
 <div class="place fragment fade-in-then-out" data-fragment-index="5" style="left: calc(119 * var(--mm)); top: calc(76.5 * var(--mm)); width: calc(35 * var(--mm));"><div style="text-align: center;"><span style="font-size: calc(7.2 * var(--pt));"><b>HiPIMS</b>:<br><span class="mag">along</span> <b>E</b>×<b>B</b>, about 10 km/s</span></div></div>
 <div class="place fragment fade-in" data-fragment-index="6" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(66 * var(--mm));"><img src="figures/step_magnetron_zoom.png" style="width: calc(66 * var(--mm));"></div>
-<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));">Zoom into the <i>r</i>–<i>z</i> plane: the <b>Debye length</b> of a model DC plasma, 0.1 to 4 mm.</div>
-<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_refine_0.png" style="height: calc(56 * var(--mm));"></div>
-<div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));"><b>Uniform grid</b>: cells smaller than the Debye length everywhere, 65 536 of 0.1 mm.</div>
-<div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_refine_uniform.png" style="height: calc(56 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));">Zoom into the <i>r</i>–<i>z</i> plane: the <b>plasma density</b> of a model DC magnetron.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="6" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_plasma.png" style="height: calc(56 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));"><b>Uniform grid</b>: 0.1 mm cells everywhere, 65 536 of them.</div>
+<div class="place fragment fade-in-then-out" data-fragment-index="7" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_uniform.png" style="height: calc(56 * var(--mm));"></div>
 <div class="place fragment fade-in" data-fragment-index="8" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));"><b>Mesh refinement</b>: small cells only where needed, 5 773 cells. In HiPIMS, a 2 cm cube would need 10<sup>11</sup> without it.</div>
-<div class="place fragment fade-in" data-fragment-index="8" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_refine_amr.png" style="height: calc(56 * var(--mm));"></div>
-<div class="place fragment fade-in" data-fragment-index="6" style="left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm));"><svg style="position: absolute; left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm)); overflow: visible;" viewbox="0 0 160 90"><line x1="67.53" y1="33.94" x2="95.21" y2="28.51" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"></line><line x1="67.53" y1="59.94" x2="95.21" y2="75.17" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"></line></svg></div>
+<div class="place fragment fade-in" data-fragment-index="8" style="left: calc(86 * var(--mm)); top: calc(28 * var(--mm)); width: calc(68.17 * var(--mm));"><img src="figures/step_grid_amr.png" style="height: calc(56 * var(--mm));"></div>
+<div class="place fragment fade-in" data-fragment-index="6" style="left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm));"><svg style="position: absolute; left: 0; top: 0; width: calc(160 * var(--mm)); height: calc(90 * var(--mm)); overflow: visible;" viewbox="0 0 160 90"><line x1="67.53" y1="33.94" x2="93.77" y2="28.51" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"></line><line x1="67.53" y1="59.94" x2="93.77" y2="75.17" stroke="#d7261e" stroke-width="0.32" stroke-dasharray="0.9 0.55" fill="none"></line></svg></div>
 <aside class="notes">
 <ul>
 <li>A magnetron coats surfaces with thin films: magnets trap electrons over the target, they ionize the argon, and the ions sputter the target.</li>
 <li>Seen from above, the plasma ring breaks up into a few bright zones, spokes, that turn around the racetrack.</li>
 <li>How they form, their number, direction and speed, and the current they carry are open questions.</li>
-<li>Simulating them needs cells smaller than the Debye length: adaptive mesh refinement puts small cells only where the plasma is dense.</li>
+<li>Simulating them needs very small cells where the plasma is dense: adaptive mesh refinement puts small cells only there.</li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -287,7 +287,7 @@ window.addEventListener("load", function () {
 <div class="place soft" style="left: calc(10 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(146 * var(--mm)); font-size: calc(7.7 * var(--pt));">Host team: TMP-D&amp;S at LPGP, with Tiberiu Minea and Adrien Revel</div>
 <div class="place " style="left: calc(6 * var(--mm)); top: calc(28 * var(--mm)); width: calc(94 * var(--mm)); font-size: calc(10 * var(--pt));">
   <div style="display: flex; margin-bottom: calc(3.5 * var(--mm));"><b class="mag" style="flex: 0 0 calc(6 * var(--mm));">1</b><span>3D particle-in-cell with adaptive mesh refinement on GPUs (SAPIC).</span></div>
-  <div style="display: flex; margin-bottom: calc(3.5 * var(--mm));"><b class="mag" style="flex: 0 0 calc(6 * var(--mm));">2</b><span>Simulate spokes in DC and HiPIMS magnetrons, resolving the Debye length.</span></div>
+  <div style="display: flex; margin-bottom: calc(3.5 * var(--mm));"><b class="mag" style="flex: 0 0 calc(6 * var(--mm));">2</b><span>Simulate spokes in DC and HiPIMS magnetrons.</span></div>
   <div style="display: flex; margin-bottom: calc(3.5 * var(--mm));"><b class="mag" style="flex: 0 0 calc(6 * var(--mm));">3</b><span>Compare with LPGP experiments: why spokes form, how many, how fast.</span></div>
 </div>
 <div class="place serif" style="left: calc(6 * var(--mm)); top: calc(70 * var(--mm)); width: calc(96 * var(--mm)); font-size: calc(13 * var(--pt));">Thank you. Come and see the poster.</div>

@@ -335,18 +335,18 @@ FORMATION = [
     ),
 ]
 ZOOM_TEXT = (
-    r"Zoom into the $r$--$z$ plane: the \textbf{Debye length} of a model DC plasma, 0.1 to 4\,mm.",
-    "Zoom into the <i>r</i>–<i>z</i> plane: the <b>Debye length</b> of a model DC plasma, 0.1 to 4 mm.",
+    r"Zoom into the $r$--$z$ plane: the \textbf{plasma density} of a model DC magnetron.",
+    "Zoom into the <i>r</i>–<i>z</i> plane: the <b>plasma density</b> of a model DC magnetron.",
 )
 #: The refinement in three steps: the map alone, the finest cell everywhere, and the refined
-#: mesh, each with its picture (``step_refine_{name}.png``) and sentence.
+#: mesh, each with its picture (``step_grid_{name}.png``) and sentence.
 MAPS = [
-    ("0", ZOOM_TEXT),
+    ("plasma", ZOOM_TEXT),
     (
         "uniform",
         (
-            r"\textbf{Uniform grid}: cells smaller than the Debye length everywhere, 65\,536 of 0.1\,mm.",
-            "<b>Uniform grid</b>: cells smaller than the Debye length everywhere, 65 536 of 0.1 mm.",
+            r"\textbf{Uniform grid}: 0.1\,mm cells everywhere, 65\,536 of them.",
+            "<b>Uniform grid</b>: 0.1 mm cells everywhere, 65 536 of them.",
         ),
     ),
     (
@@ -418,10 +418,10 @@ def spokes() -> Slide:
     for step, (name, words) in enumerate(MAPS, zoom):
         slide.text(step, step, *TOP, *words)
         slide.image(
-            step, step, RX, RY, round(RW, 2), f"step_refine_{name}.png", height=RH
+            step, step, RX, RY, round(RW, 2), f"step_grid_{name}.png", height=RH
         )
     box = json.loads((FIGURES / "step_magnetron_zoom.json").read_text())
-    axes = json.loads((FIGURES / "step_refine.json").read_text())["axes"]
+    axes = json.loads((FIGURES / "step_grid.json").read_text())["axes"]
     start = [
         (LX + LW * box[c][0], LY + LH * box[c][1])
         for c in ("top_right", "bottom_right")
