@@ -171,8 +171,8 @@ window.addEventListener("load", function () {
 % the steps, written by talk_slides.py
 \only<1->{\place{117}{3}{38}{\includegraphics[width=38mm]{figures/magnetron_photo.jpg}}}
 \only<1->{\place{117}{21.777083333333334}{37.2}{\fontsize{4.5}{5.5}\selectfont \hfill\color{white}Photo: KINTEK}}
-\only<1>{\place{5}{27}{150}{\includegraphics[width=150mm]{figures/step_magnetron_short_1.png}}}
-\only<2>{\place{5}{27}{150}{\includegraphics[width=150mm]{figures/step_magnetron_short_2.png}}}
+\only<1>{\place{6}{31}{127.43}{\includegraphics[width=127.43mm]{figures/step_magnetron_left_1.png}}}
+\only<2>{\place{6}{31}{127.43}{\includegraphics[width=127.43mm]{figures/step_magnetron_left_2.png}}}
 \only<2>{\place{6}{18.5}{108}{Magnets trap the electrons: they drift along $\mathbf{E}\times\mathbf{B}$ and ionize the argon.}}
 \only<3-6>{\place{6}{31}{66}{\includegraphics[width=66mm]{figures/step_magnetron_slice.png}}}
 \only<3>{\place{91}{27}{60}{\includegraphics[width=60mm]{figures/spoke_form_1.png}}}
@@ -211,8 +211,8 @@ window.addEventListener("load", function () {
 <!-- the steps, written by talk_slides.py -->
 <div class="place" style="left: calc(117 * var(--mm)); top: calc(3 * var(--mm)); width: calc(38 * var(--mm));"><img src="figures/magnetron_photo.jpg" style="width: calc(38 * var(--mm));"></div>
 <div class="place" style="left: calc(117 * var(--mm)); top: calc(21.777083333333334 * var(--mm)); width: calc(37.2 * var(--mm));"><span style="font-size: calc(4.3 * var(--pt));"><div style="text-align: right; color: white;">Photo: KINTEK</div></span></div>
-<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(5 * var(--mm)); top: calc(27 * var(--mm)); width: calc(150 * var(--mm));"><img src="figures/step_magnetron_short_1.png" style="width: calc(150 * var(--mm));"></div>
-<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(5 * var(--mm)); top: calc(27 * var(--mm)); width: calc(150 * var(--mm));"><img src="figures/step_magnetron_short_2.png" style="width: calc(150 * var(--mm));"></div>
+<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(127.43 * var(--mm));"><img src="figures/step_magnetron_left_1.png" style="width: calc(127.43 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(127.43 * var(--mm));"><img src="figures/step_magnetron_left_2.png" style="width: calc(127.43 * var(--mm));"></div>
 <div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));">Magnets trap the electrons: they drift along <b>E</b>×<b>B</b> and ionize the argon.</div>
 <div class="place fragment fade-in" data-fragment-index="2" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(66 * var(--mm));"><div class="fragment fade-out" data-fragment-index="6"><img src="figures/step_magnetron_slice.png" style="width: calc(66 * var(--mm));"></div></div>
 <div class="place fragment fade-in-then-out" data-fragment-index="2" style="left: calc(91 * var(--mm)); top: calc(27 * var(--mm)); width: calc(60 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_form_1.mp4" style="width: calc(60 * var(--mm));"></video></div>
@@ -287,8 +287,8 @@ window.addEventListener("load", function () {
 ```{=latex}
 % the steps, written by talk_slides.py
 \only<1->{\place{6}{84}{60}{\fontsize{5}{6.1}\selectfont \color{soft}Background photo: KINTEK}}
-\only<1>{\place{5}{27}{150}{\includegraphics[width=150mm]{figures/step_magnetron_short_1_photo.png}}}
-\only<2>{\place{5}{27}{150}{\includegraphics[width=150mm]{figures/step_magnetron_short_2_photo.png}}}
+\only<1>{\place{6}{31}{127.43}{\includegraphics[width=127.43mm]{figures/step_magnetron_left_1_photo.png}}}
+\only<2>{\place{6}{31}{127.43}{\includegraphics[width=127.43mm]{figures/step_magnetron_left_2_photo.png}}}
 \only<2>{\place{6}{18.5}{108}{Magnets trap the electrons: they drift along $\mathbf{E}\times\mathbf{B}$ and ionize the argon.}}
 \only<3-6>{\place{6}{31}{66}{\includegraphics[width=66mm]{figures/step_magnetron_slice_photo.png}}}
 \only<3>{\place{91}{27}{60}{\includegraphics[width=60mm]{figures/spoke_form_1.png}}}
@@ -326,8 +326,8 @@ window.addEventListener("load", function () {
 ```{=html}
 <!-- the steps, written by talk_slides.py -->
 <div class="place" style="left: calc(6 * var(--mm)); top: calc(84 * var(--mm)); width: calc(60 * var(--mm));"><span style="font-size: calc(4.8 * var(--pt));"><span class="soft">Background photo: KINTEK</span></span></div>
-<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(5 * var(--mm)); top: calc(27 * var(--mm)); width: calc(150 * var(--mm));"><img src="figures/step_magnetron_short_1_photo.png" style="width: calc(150 * var(--mm));"></div>
-<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(5 * var(--mm)); top: calc(27 * var(--mm)); width: calc(150 * var(--mm));"><img src="figures/step_magnetron_short_2_photo.png" style="width: calc(150 * var(--mm));"></div>
+<div class="place fragment fade-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(127.43 * var(--mm));"><img src="figures/step_magnetron_left_1_photo.png" style="width: calc(127.43 * var(--mm));"></div>
+<div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(127.43 * var(--mm));"><img src="figures/step_magnetron_left_2_photo.png" style="width: calc(127.43 * var(--mm));"></div>
 <div class="place fragment fade-in-then-out" data-fragment-index="1" style="left: calc(6 * var(--mm)); top: calc(18.5 * var(--mm)); width: calc(108 * var(--mm));">Magnets trap the electrons: they drift along <b>E</b>×<b>B</b> and ionize the argon.</div>
 <div class="place fragment fade-in" data-fragment-index="2" style="left: calc(6 * var(--mm)); top: calc(31 * var(--mm)); width: calc(66 * var(--mm));"><div class="fragment fade-out" data-fragment-index="6"><img src="figures/step_magnetron_slice_photo.png" style="width: calc(66 * var(--mm));"></div></div>
 <div class="place fragment fade-in-then-out" data-fragment-index="2" style="left: calc(91 * var(--mm)); top: calc(27 * var(--mm)); width: calc(60 * var(--mm));"><video data-autoplay muted playsinline loop src="figures/spoke_form_1.mp4" style="width: calc(60 * var(--mm));"></video></div>

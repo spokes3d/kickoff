@@ -291,13 +291,14 @@ def background() -> Slide:
 
 LX, LY, LW = 6, 31, 66  # the side view in the left column
 LH = LW * 4.65 / 6.5
+LABELLED = (9.3 + 3.25) / 6.5  # the width of the side views with labels, in that of LW
 RX, RY, RH = 86, 28, 56  # the map of the refinement in the right column
 RW = RH * 5.6 / 4.6
 TOP = (6, 18.5, 108)  # the sentence of a step, left of the photo
 #: The photo of a magnetron discharge, top right: x, y, width [mm].
 PHOTO = (117, 3, 38)
 
-#: The sentences of the side views ``step_magnetron_short_{k}.png``; the third, the ions and
+#: The sentences of the side views ``step_magnetron_left_{k}.png``; the third, the ions and
 #: the sputtering, is left out for now.
 M_TEXT = {
     1: None,  # the figure needs no sentence
@@ -373,7 +374,8 @@ def spokes(photo=False) -> Slide:
     would need, and the refined one. With ``photo``, the side views are drawn over the photo
     of a magnetron discharge, which then is not shown on its own."""
     tail = "_photo" if photo else ""
-    side = [(f"step_magnetron_short_{k}{tail}.png", M_TEXT[k]) for k in (1, 2)]
+    # the first side views in the left column already, with their labels on the right
+    side = [(f"step_magnetron_left_{k}{tail}.png", M_TEXT[k]) for k in (1, 2)]
     clips = FORMATION
     properties = 1  # number and direction in one step
     first_clip = len(side) + 1  # the slice comes with the first view from above
@@ -388,7 +390,7 @@ def spokes(photo=False) -> Slide:
         x, y, w = PHOTO
         slide.small(1, slide.n, x, y + w * 428 / 768 - 2.4, w - 0.8, r"\hfill\color{white}Photo: KINTEK", '<div style="text-align: right; color: white;">Photo: KINTEK</div>', size=4.5)  # fmt: skip
     for k, (name, words) in enumerate(side, 1):
-        slide.image(k, k, 5, 27, 150, name)
+        slide.image(k, k, LX, LY, round(LW * LABELLED, 2), name)
         if words:
             slide.text(k, k, *TOP, *words)
     slide.image(first_clip, zoom - 1, LX, LY, LW, f"step_magnetron_slice{tail}.png")
