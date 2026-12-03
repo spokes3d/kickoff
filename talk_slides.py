@@ -197,8 +197,8 @@ B_TEXT = {
         '<b class="mag">H<sup>−</sup> extraction.</b> H<sup>−</sup> ions form on the caesium-covered plasma grid; the extraction voltage pulls them out of the plasma, through the meniscus, into a beamlet.',
     ),
     "beamlet": (
-        r"\textbf{\color{mag}One beamlet.} The H$^-$ density from ONIX and IBSimu: extracted through the plasma grid (PG), then accelerated.",
-        '<b class="mag">One beamlet.</b> The H<sup>−</sup> density from ONIX and IBSimu: extracted through the plasma grid (PG), then accelerated.',
+        r"\textbf{\color{mag}H$^-$ extraction:} the H$^-$ density of one beamlet, pulled out of the source plasma through the plasma grid (PG), then accelerated.",
+        '<b class="mag">H<sup>−</sup> extraction:</b> the H<sup>−</sup> density of one beamlet, pulled out of the source plasma through the plasma grid (PG), then accelerated.',
     ),
     "struphy": (
         r"\textbf{\color{mag}Postdoc:} worked on various codes for kinetic, fluid and hybrid plasma simulations.",
@@ -219,10 +219,10 @@ def background() -> Slide:
         ("heat", "nbi_step_1.png"),
         ("ions", "nbi_step_2.png"),
         ("neutral", "nbi_step_4.png"),
-        ("extraction", "extraction_1.png"),
-        # the co-extracted electrons, left out for now:
+        # the schematic of the extraction and of the co-extracted electrons, left out for now:
+        # ("extraction", "extraction_1.png"),
         # ("extraction_electrons", "extraction_2.png"),
-        ("beamlet", "onix_density.png"),
+        ("beamlet", "onix_marked.png"),
         ("struphy", None),
     ]
     slide = Slide(len(plan))
@@ -338,14 +338,25 @@ ZOOM_TEXT = (
     r"Zoom into the $r$--$z$ plane: the \textbf{Debye length} of a model DC plasma, 0.1 to 4\,mm.",
     "Zoom into the <i>r</i>–<i>z</i> plane: the <b>Debye length</b> of a model DC plasma, 0.1 to 4 mm.",
 )
-AMR_TEXT = (
-    r"\textbf{Mesh refinement}: halve every cell larger than the local Debye length. \textcolor{mag}{Red}: new cuts.",
-    '<b>Mesh refinement</b>: halve every cell larger than the local Debye length. <span class="mag">Red</span>: new cuts.',
-)
-HIPIMS_TEXT = (
-    r"\textbf{Small cells only where needed}: in HiPIMS, 4\,$\mu$m cells, $10^{11}$ for a 2\,cm cube without it.",
-    "<b>Small cells only where needed</b>: in HiPIMS, 4 µm cells, 10<sup>11</sup> for a 2 cm cube without it.",
-)
+#: The refinement in three steps: the map alone, the finest cell everywhere, and the refined
+#: mesh, each with its picture (``step_refine_{name}.png``) and sentence.
+MAPS = [
+    ("0", ZOOM_TEXT),
+    (
+        "uniform",
+        (
+            r"\textbf{Uniform grid}: cells smaller than the Debye length everywhere, 65\,536 of 0.1\,mm.",
+            "<b>Uniform grid</b>: cells smaller than the Debye length everywhere, 65 536 of 0.1 mm.",
+        ),
+    ),
+    (
+        "amr",
+        (
+            r"\textbf{Mesh refinement}: small cells only where needed, 5\,773 cells. In HiPIMS, a 2\,cm cube would need $10^{11}$ without it.",
+            "<b>Mesh refinement</b>: small cells only where needed, 5 773 cells. In HiPIMS, a 2 cm cube would need 10<sup>11</sup> without it.",
+        ),
+    ),
+]
 DC_CAPTION = (
     r"\fontsize{7.5}{9}\selectfont\textbf{DC magnetron}, low current:\par\textcolor{mag}{against} $\mathbf{E}\times\mathbf{B}$, 1--2\,km/s",
     '<span style="font-size: calc(7.2 * var(--pt));"><b>DC magnetron</b>, low current:<br><span class="mag">against</span> <b>E</b>×<b>B</b>, 1–2 km/s</span>',
@@ -358,16 +369,15 @@ HIPIMS_CAPTION = (
 
 def spokes() -> Slide:
     """The slide of spoke formation: the magnetron, how a spoke forms in a slice through the
-    racetrack, what spokes look like, and the zoom into the r-z plane with every depth of its
-    refinement."""
+    racetrack, what spokes look like, and the zoom into the r-z plane: the uniform grid it
+    would need, and the refined one."""
     side = [(f"step_magnetron_short_{k}.png", M_TEXT[k]) for k in (1, 2)]
     clips = FORMATION
     properties = 1  # number and direction in one step
-    depths = list(range(9))
     first_clip = len(side) + 1  # the slice comes with the first view from above
     first_property = first_clip + len(clips)
     zoom = first_property + properties
-    slide = Slide(zoom + len(depths) - 1)
+    slide = Slide(zoom + len(MAPS) - 1)
     # a photo of a magnetron discharge, top right, on every step, with its source on it
     slide.image(1, slide.n, *PHOTO, "magnetron_photo.jpg")
     x, y, w = PHOTO
@@ -405,12 +415,10 @@ def spokes() -> Slide:
     slide.centred(p, p, 119, 76.5, 35, *HIPIMS_CAPTION)
     n = slide.n
     slide.image(zoom, n, LX, LY, LW, "step_magnetron_zoom.png")
-    slide.text(zoom, zoom, *TOP, *ZOOM_TEXT)
-    slide.text(zoom + 1, n - 1, *TOP, *AMR_TEXT)
-    slide.text(n, n, *TOP, *HIPIMS_TEXT)  # the last depth: why it matters
-    for step, depth in enumerate(depths, zoom):
+    for step, (name, words) in enumerate(MAPS, zoom):
+        slide.text(step, step, *TOP, *words)
         slide.image(
-            step, step, RX, RY, round(RW, 2), f"step_refine_{depth}.png", height=RH
+            step, step, RX, RY, round(RW, 2), f"step_refine_{name}.png", height=RH
         )
     box = json.loads((FIGURES / "step_magnetron_zoom.json").read_text())
     axes = json.loads((FIGURES / "step_refine.json").read_text())["axes"]
