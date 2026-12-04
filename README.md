@@ -5,6 +5,7 @@ in magnetrons, and how they will be simulated in 3D with adaptive mesh refinemen
 
 - In the browser, with the animations: <https://spokes3d.github.io/kickoff/>.
 - As PDF, with stills of the animations: `2026_12_04_starphy_kickoff_maxlin_slides.pdf`.
+- The spoken text, about 2.5 minutes: `talk_text.md`.
 
 ## Building
 
